@@ -821,10 +821,14 @@ void DEMP_Reaction::Processing_Event(){
 
   fBeta_Col  = ( r_lphotong.Vect() + r_lprotong.Vect() ).Mag() / ( r_lphotong.E() + r_lprotong.E() ); // All are in GeV // Love Preeet changed it 
   fGamma_Col = ( r_lphotong.E() + r_lprotong.E() ) / ( fW * fm );
-  ftheta_Col = ( r_lphotong.Angle( r_l_Ejectile_g.Vect() ) ); // angle between the virtualphoton and the ejectile in the collider frame
-   
-  fJacobian_CM_Col = ( pow( ( r_l_Ejectile_g.Vect()).Mag() , 2 ) /
-		       fGamma_Col * f_Ejectile_Mom_CM_GeV * ( ( r_l_Ejectile_g.Vect() ).Mag() - ( fBeta_Col * r_l_Ejectile_g.E() * cos( ftheta_Col ) ) ) );
+  // Angle between the ejectile and the velocity of the gamma* p centre of mass, both in the collider frame.
+  // The boost between the two frames is along the total momentum (photon + proton), not along the photon.
+  ftheta_Col = ( r_lphotong.Vect() + r_lprotong.Vect() ).Angle( r_l_Ejectile_g.Vect() );
+
+  // dOmega*/dOmega = p^2 / ( gamma * p* * | p - beta * E * cos(theta) | ), Eqn for J^cm_col in the paper (arXiv:2403.06000):
+  // p, E are the ejectile's momentum and energy in the collider frame, p* its momentum in the centre of mass.
+  fJacobian_CM_Col = pow( ( r_l_Ejectile_g.Vect() ).Mag() , 2 ) /
+    ( fGamma_Col * f_Ejectile_Mom_CM_GeV * std::abs( ( r_l_Ejectile_g.Vect() ).Mag() - ( fBeta_Col * r_l_Ejectile_g.E() * cos( ftheta_Col ) ) ) );
 
 
   //	 cout <<  l_Ejectile_rf.Vect().Mag() << "  " << << << << << << << << endl;
