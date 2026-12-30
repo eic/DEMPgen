@@ -790,7 +790,10 @@ void DEMP_Reaction::Processing_Event(){
   // fFlux_Factor_Col = (fAlpha/(2.0*pow(fPi,2))) * (r_lscatelecg.E() / r_lelectrong.E()) * 
   //   ( pow(fW_GeV,2) - pow(fProton_Mass_GeV,2) ) / (2.0*fProton_Mass_GeV*fQsq_GeV*(1.0 - fEpsilon));
   
-  fFlux_Factor_Col = ( fAlpha / ( 2.0 * pow( fPi , 2 ) ) ) * ( r_lscatelecg.E() / r_lelectrong.E() ) *  // All are in GeV (more organised form)
+  // For the cross section differential in the scattered electron's energy and solid angle of the collider frame:
+  // the scattered electron's energy is the one of the collider frame (d^3k'/E' is invariant), the beam energy is
+  // the one in the proton's rest frame, k.P/M, as in the fixed-target form (Eqn for Gamma_V in the paper, arXiv:2403.06000).
+  fFlux_Factor_Col = ( fAlpha / ( 2.0 * pow( fPi , 2 ) ) ) * ( r_lscatelecg.E() / lelectron_rfg.E() ) *  // All are in GeV
     ( pow( fW_GeV , 2 ) - pow( fProton_Mass_GeV , 2 ) ) / 
     ( 2.0 * fProton_Mass_GeV * fQsq_GeV * ( 1.0 - fEpsilon ) );
          
